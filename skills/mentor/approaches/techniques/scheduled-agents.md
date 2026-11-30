@@ -34,7 +34,7 @@ Work that runs automatically happens every time; work that requires initiative h
 
 ### Composing with Other Approaches (Intermediate)
 
-- **Routines plus MCP connectors**: a triage routine reads new Slack reports and files Linear issues — your claude.ai connectors are available during runs (all included by default; remove the ones a routine doesn't need).
+- **Routines plus MCP connectors**: a triage routine reads new Slack reports and files Linear issues — your claude.ai connectors are available during runs (all included by default; remove the ones a routine doesn't need). Since v2.1.317, `/schedule` warns you when a new cloud scheduled task would get connectors you didn't ask for, with how to remove them — read that warning before confirming a routine you expected to be narrower.
 - **Routines plus Artifacts**: a scheduled or Run-now routine can publish a new private artifact, or update one you already own, without asking (v2.1.292) — a living status page a nightly run keeps current. The one thing that still asks is an artifact that requests connectors or other access beyond the routine's own.
 - **Routines plus headless CI**: they overlap but split cleanly — GitHub Actions for checks tied to your pipeline and secrets, routines for account-level work spanning repos and external services with no CI config at all.
 - **API trigger plus Cloud Sessions**: wire your monitoring tool to the routine's `/fire` endpoint with the alert body as `text` (the endpoint requires the `anthropic-beta: experimental-cc-routine-2026-04-01` header, and the generated token is shown only once) — the run correlates the stack trace with recent commits and opens a draft PR as a full cloud session on-call can open and continue, instead of starting from a blank terminal.
@@ -44,6 +44,8 @@ Work that runs automatically happens every time; work that requires initiative h
 - **Multi-trigger routines**: one PR-review routine can run nightly, react to every `pull_request.opened`, and be fired from a deploy script — same prompt, three entry points. API and GitHub triggers are added from the web UI; the CLI's `/schedule` creates schedule triggers only.
 - **Filtered GitHub triggers**: scope event triggers with filters (author, title, body, base/head branch, labels, draft or merged state) — e.g. run the security-focused reviewer only when the head branch contains `auth` or a maintainer applies a `needs-backport` label.
 - **Custom cron cadence**: pick the closest preset in the UI, then `/schedule update` to set an exact cron expression (minimum interval one hour).
+- **Longer-running recurring sessions**: as of v2.1.330, a recurring scheduled task's underlying session can keep running for up to 30 days instead of 7 (and tells you when it will end); tasks created before that release still cap out at 7 days.
+- **Unattended skills need an explicit allow**: since v2.1.325, a scheduled task pauses to ask before running a skill that declares `allowed-tools` or hooks, the same as `/loop` does — add `Skill(name)` to `permissions.allow` ahead of time if that skill must run unattended, or the run stalls waiting for an approval nobody is there to give.
 
 ## Common Pitfalls
 
