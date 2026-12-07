@@ -1,5 +1,5 @@
 # Marketplace Directory
-*Last synced: 2026-10-12 · Source: [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) marketplace manifest*
+*Last synced: 2026-12-07 · Source: [`anthropics/claude-plugins-official`](https://github.com/anthropics/claude-plugins-official) marketplace manifest*
 
 The lookup directory for official-marketplace plugins that have NOT been promoted to the solutions catalog — consulted by grep on stack or goal relevance ("user said SAPUI5 → grep"), never enumerated or read whole. All plugins here are installable via `/plugin install <name>@claude-plugins-official`; none are installed by default. Scope decision (2026-07-03): externally-maintained plugins listed in the official marketplace ARE in scope — "official" means Anthropic-curated, not Anthropic-authored.
 
@@ -57,7 +57,7 @@ Drop-in LSP integrations for code intelligence: `clangd-lsp` (C/C++), `csharp-ls
 
 ### Specialty
 
-Rarely relevant to everyday engineering, listed for completeness (☑️ desk-checked): `math-olympiad` (competition math solving with adversarial proof verification), `math-proof` (hard-proof workflows via `/math-proof:solo` and the judge/worker `/math-proof:siege`; added 2026-10-12, not yet exercised), and `cwc-makers` (onboarding for the Code-with-Claude Makers Cardputer hardware kit).
+Rarely relevant to everyday engineering, listed for completeness (☑️ desk-checked): `math-olympiad` (competition math solving with adversarial proof verification), `math-proof` (hard-proof workflows via `/math-proof:solo` and the judge/worker `/math-proof:siege`; added 2026-10-12, not yet exercised), `cwc-makers` (onboarding for the Code-with-Claude Makers Cardputer hardware kit), `champion-kit` (helps Claude Code champions run hackathons and office hours, find patterns worth sharing, and write a shareable AI maturity report; added 2026-12-07, not yet exercised), and `theme-examples` (example backdrops for the Claude Desktop app's chat background, one per project or session; needs a Claude Desktop version that draws a plugin's backdrop; added 2026-12-07, not yet exercised).
 
 ## External plugins (partner-maintained)
 
@@ -110,7 +110,6 @@ Plugins listed in the marketplace manifest whose source lives in the author's ow
 | `cloud-sql-postgresql` | Create, connect, and query Cloud SQL for PostgreSQL databases | Google LLC | `devops` | ☑️ desk-checked 2026-07-08 — 8 skills; active 2026-07; needs GCP project + Cloud SQL PostgreSQL instance |
 | `cloud-sql-sqlserver` | Connect to Cloud SQL for SQL Server databases | Google LLC | `devops` | ☑️ desk-checked 2026-07-08 — 4 skills; active 2026-07; needs GCP project + Cloud SQL SQL Server instance |
 | `cockroachdb` | CockroachDB cluster integration: schema exploration, SQL optimization, cluster management | Cockroach Labs | `devops` | ☑️ desk-checked 2026-07-08 — MCP server (2 backends) + 3 agents + skills + safety hooks; active 2026-06; needs CockroachDB cluster |
-| `convex` | Convex backend development: schema design, real-time features, auth, scheduled jobs | Convex | `greenfield` | ☑️ desk-checked 2026-07-08 — MCP server + 7 skills + 2 agents + hooks + runtime-error monitor; active 2026-07; needs Convex deployment |
 | `databases-on-aws` | AWS database guidance for schema design, queries, migrations, and engine selection | unlabeled | `devops` | ☑️ desk-checked 2026-07-07 — 1 skill (dsql) + MCP server + hooks; active 2026-06; needs AWS account |
 | `databricks` | Databricks skills for CLI, apps, model serving, pipelines, and serverless migration | Databricks | `devops` | ☑️ desk-checked 2026-07-07 — 28 skills + 2 commands + hooks; active 2026-07; needs Databricks workspace |
 | `datahub-skills` | DataHub toolkit for catalog search, metadata enrichment, lineage, and data quality | DataHub | `devops` | ☑️ desk-checked 2026-07-07 — 12 skills + 8 commands + 4 agents; active 2026-05; needs DataHub instance |
@@ -167,7 +166,6 @@ Plugins listed in the marketplace manifest whose source lives in the author's ow
 | Plugin | What it does | Author | Relevant goal | Verdict |
 |--------|-------------|--------|--------------|---------|
 | `agentforce-adlc` | Author, scaffold, deploy, test, and optimize Salesforce Agentforce .agent files | unlabeled | `building-agents` | ☑️ desk-checked 2026-07-08 — 4 skills + 4 agents + hooks; active 2026-06; needs Salesforce Agentforce org |
-| `airwallex-dev` | Generates Airwallex payment integration code: checkout, card elements, KYC onboarding, subscription billing | Airwallex | `greenfield` | ☑️ desk-checked 2026-08-31 — added via catalog sync, not yet exercised; needs an Airwallex account |
 | `amd-skills` | AMD's verified skills: route image/audio through local AI on Ryzen AI, serve LLMs on AMD Instinct GPUs with vLLM, and analyze GPU kernel/PyTorch trace performance | AMD | `performance` | ☑️ desk-checked 2026-07-20 — 4 skills (local-ai-use, local-ai-app-integration, serving-llms-on-instinct, tracelens-analysis-orchestrator) per manifest; needs AMD Ryzen AI or Instinct GPU hardware |
 | `apollo-skills` | Apollo GraphQL skills for Client, Server, Federation, Router, Rover, and MCP server | Apollo GraphQL | `api-design` | ☑️ desk-checked 2026-07-08 — MCP server + LSP config + 14 skills; active 2026-07 |
 | `appwrite` | Appwrite SDK skills, MCP servers, and deployment commands | Appwrite | `devops` | ☑️ desk-checked 2026-07-08 — MCP server + 11 SDK skills + 2 deploy commands; active 2026-04; needs Appwrite account |
@@ -237,7 +235,7 @@ Plugins listed in the marketplace manifest whose source lives in the author's ow
 | `salesforce-development` | Build Salesforce apps and agents: metadata, Apex, deploy/retrieve, security, reporting | Salesforce | `greenfield` | ☑️ desk-checked 2026-08-31 — added via catalog sync, not yet exercised; needs a Salesforce org |
 | `sanity` | Sanity CMS MCP, skills, and commands for GROQ queries, schemas, content authoring | Sanity | `greenfield` | ☑️ desk-checked 2026-07-07 — MCP server + 7 skills + 4 commands; active 2026-06; needs Sanity account |
 | `sap-cds-mcp` | SAP CAP development assistant searching CDS models and CAP documentation | SAP SE | `greenfield` | ☑️ desk-checked 2026-07-07 — MCP server; active 2026-06 |
-| `sap-fiori-mcp-server` | MCP server for building and modifying SAP Fiori applications | SAP SE | `greenfield` | ☑️ desk-checked 2026-07-07 — MCP server + 5 skills; active 2026-07 |
+| `sap-ux-fiori-tools` | MCP server and skills for SAP Fiori development: build, modify, and test SAP Fiori Elements applications | SAP SE | `greenfield` | ☑️ desk-checked 2026-12-07 — added via catalog sync, not yet exercised; successor to `sap-fiori-mcp-server` (removed from the manifest the same sync, same publisher and scope) |
 | `sap-mdk-server` | MCP server for SAP Mobile Development Kit app building and scaffolding | SAP SE | `greenfield` | ☑️ desk-checked 2026-07-07 — MCP server; active 2026-06 |
 | `scandit-sdk` | Scandit Data Capture SDK integration guides for barcode scanning, ID capture, and smart label capture | Scandit | `greenfield` | ☑️ desk-checked 2026-08-31 — added via catalog sync, not yet exercised |
 | `servicenow-sdk` | Create, edit, and deploy ServiceNow applications with the Fluent SDK | ServiceNow | `greenfield` | ☑️ desk-checked 2026-07-07 — 1 skill; active 2026-06; needs ServiceNow instance |
@@ -260,6 +258,7 @@ Plugins listed in the marketplace manifest whose source lives in the author's ow
 | `unity` | Unity's official plugin: curated skills for game development, monetization, and performance optimization | Unity Technologies | `greenfield` | ☑️ desk-checked 2026-08-31 — added via catalog sync, not yet exercised |
 | `unreal-engine-skills-for-claude-code` | Control Unreal Editor via MCP: actors, blueprints, materials, Sequencer, testing | Epic Games | `greenfield` | ☑️ desk-checked 2026-07-08 — 3 skills + hooks (MCP server hosted inside Unreal Editor, no bundled .mcp.json); active 2026-06; needs Unreal Editor with Unreal MCP enabled |
 | `wix` | Build, manage, and deploy Wix sites and apps with CLI skills and MCP | unlabeled | `greenfield` | ☑️ desk-checked 2026-07-08 — MCP server + 7 skills; active 2026-07; needs Wix account |
+| `xcode` | Work with Xcode projects: build/run/test schemes, SwiftUI preview rendering, simulator and device control, build log diagnostics, Apple developer doc search | Apple Inc. | `testing` | ☑️ desk-checked 2026-12-07 — added via catalog sync, not yet exercised; needs Xcode and macOS |
 | `zoom-plugin` | Plan, build, and debug Zoom integrations across APIs, SDKs, webhooks, bots | unlabeled | `api-design` | ☑️ desk-checked 2026-07-08 — MCP server + 32 skills; active 2026-05; needs Zoom developer account |
 
 ### Learning

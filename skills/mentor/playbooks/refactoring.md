@@ -11,3 +11,4 @@
 | 2 | [Subagent Delegation](../approaches/techniques/subagent-delegation.md) | Changes spanning many files independently | Independent subtasks parallelize safely with roughly linear speedup — where AI refactoring dramatically outperforms manual work |
 | 3 | [Autonomous Loops](../approaches/techniques/autonomous-loops.md) | Refactor with comprehensive test coverage | A known-good end state with an unknown number of steps — loops grind the mechanical fixes without intervention |
 | 4 | [Checkpoints & Rewind](../approaches/techniques/checkpoints-rewind.md) | Risky refactor you might need to undo | Fear of irreversibility makes developers conservative — cheap, reliable undo enables bolder, better designs |
+| 5 | [Code Mode](../approaches/techniques/code-mode.md) | The same mechanical edit repeats across dozens of files in one terminal session | Batching the search-edit-verify loop into one script removes a round trip per file instead of per task |
