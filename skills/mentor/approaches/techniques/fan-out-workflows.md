@@ -59,6 +59,8 @@ const verified = await parallel(findings.map(f =>
 - **Structured output with schema**: Pass a `schema` option to `agent()` to get validated JSON output. The runtime validates the output against the schema, so you get parseable, typed results.
 - **Budget-aware loops**: Use `loop-until-dry` patterns where agents keep finding issues until a round produces zero new findings, with a budget cap to prevent runaway costs.
 - **Pinning every agent to one model**: Set `CLAUDE_CODE_WORKFLOW_SUBAGENT_MODEL` (v2.1.296) to run every workflow agent on that one model, overriding per-call model choices in the script — useful for a cost cap or a consistency requirement across a whole run, while other (non-workflow) subagents in the session keep their own models.
+- **Stopping one agent, not the whole run**: as of v2.1.333, Claude can stop a single misbehaving or no-longer-needed agent within a running workflow while the rest keep going, instead of the all-or-nothing choice of stopping the whole run.
+- **Resuming a failed or stopped run**: as of v2.1.345, press `p` in `/workflows` to resume a workflow that failed or that you stopped — agents that had already finished don't run again, so you only pay for the ones that still need to.
 
 ## Common Pitfalls
 
