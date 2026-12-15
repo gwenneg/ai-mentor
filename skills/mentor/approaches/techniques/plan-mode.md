@@ -30,7 +30,7 @@ Separating analysis from execution catches flawed assumptions at the outline sta
 1. Start Claude Code with plan permissions: `claude --permission-mode plan`
 2. Or switch mid-session: press `Shift+Tab` to cycle into Plan Mode, or prefix a single prompt with `/plan`
 3. Describe your task: "The user login flow is broken when SSO tokens expire. Find the root cause and propose a fix."
-4. Claude reads relevant files, traces the logic, and presents a structured plan
+4. Claude reads relevant files, traces the logic, and presents a structured plan. As of v2.1.345, Claude itself decides whether to spawn Explore and Plan subagents for this, and will only suggest switching into plan mode when the right approach is genuinely unclear. Since v2.1.347, once in plan mode, Claude also asks you clarifying questions before it starts planning more often when what you want is unclear, rather than guessing and planning anyway
 5. Review the plan — `Ctrl+G` opens it in your editor to edit directly before Claude proceeds. Approve it — picking whether Claude executes in auto, accept-edits, or manual mode — or refine in conversation: "Good analysis, but let's handle the token refresh in the middleware instead."
 
 ### Composing with Other Approaches (Intermediate)
