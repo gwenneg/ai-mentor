@@ -51,6 +51,7 @@ Writing knowledge down once converts a per-session cost into a one-time cost —
 - **Letting it bloat**: every line loads every session. Past ~200 lines adherence drops and you pay context for instructions that rarely matter — move niche content to path-scoped rules or skills.
 - **Contradicting yourself**: conflicting instructions across CLAUDE.md, nested files, and rules make Claude pick one arbitrarily. Review periodically and delete stale entries.
 - **Never auditing auto memory**: Claude's own notes are plain markdown under `~/.claude/projects/<project>/memory/` — browse them via `/memory` occasionally and delete anything wrong, or it stays wrong in every future session.
+- **Expecting a `MEMORY.md` note to be followed exactly**: since v2.1.348, auto memory's `MEMORY.md` is no longer presented to Claude as instructions it must follow to the letter — it's context, read the same way the rest of auto memory is. A rule that must always hold belongs in `CLAUDE.md` (or, if it truly must be enforced rather than just followed, a hook).
 
 ## Real-World Example
 

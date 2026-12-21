@@ -33,6 +33,8 @@ Separating analysis from execution catches flawed assumptions at the outline sta
 4. Claude reads relevant files, traces the logic, and presents a structured plan
 5. Review the plan — `Ctrl+G` opens it in your editor to edit directly before Claude proceeds. Approve it — picking whether Claude executes in auto, accept-edits, or manual mode — or refine in conversation: "Good analysis, but let's handle the token refresh in the middleware instead."
 
+Since v2.1.345, Claude decides on its own whether to dispatch Explore/Plan subagents while planning, and only suggests switching into plan mode for a task where the right approach is genuinely unclear (tuned further in v2.1.347, which also made Claude ask more often before it plans in that situation) — so don't be surprised if Claude proposes plan mode itself rather than waiting for you to ask.
+
 ### Composing with Other Approaches (Intermediate)
 
 - **Plan Mode plus Subagent Delegation**: Use Plan Mode to design a refactoring strategy, then spawn subagents to execute each piece in parallel. The plan becomes the task list.
