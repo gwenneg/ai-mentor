@@ -46,6 +46,8 @@ Most coding mistakes happen not because the AI cannot write code, but because it
 - **Cross-system correlation**: Pull a Sentry error report, then query your database schema, then read the relevant code — all in one conversation. The AI connects the dots across systems that normally require three browser tabs and manual context-switching.
 - **Production-informed refactoring**: Query your monitoring system for the slowest API endpoints, then ask Claude to profile and optimize the relevant code paths. The refactoring is driven by real data, not guesswork.
 - **Long calls background themselves** (v2.1.207+): an MCP tool call still running after two minutes moves to the background automatically so the session stays usable instead of blocking on a slow server; tune or disable the threshold with `CLAUDE_CODE_MCP_AUTO_BACKGROUND_MS`.
+- **MCP tasks** (v2.1.318+): when a server itself runs a tool call as a task — a distinct mechanism from the client-side two-minute auto-background heuristic above — Claude Code moves it to the background right away and tells Claude the result when it finishes, rather than waiting to see if the call runs long. Disable with `CLAUDE_CODE_DISABLE_MCP_TASK_BACKGROUND` (or `CLAUDE_CODE_DISABLE_MCP_TASKS=1` on later versions); also available in forks and in subagents in VS Code and Claude Desktop.
+- **[Code Mode](code-mode.md)**: with Code Mode on, Claude can script calls to several MCP tools — across one server or many — in a single step, chaining and filtering results before anything comes back into the conversation, instead of one round-trip per call.
 
 ## Common Pitfalls
 
