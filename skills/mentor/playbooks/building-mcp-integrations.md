@@ -12,3 +12,4 @@
 | 3 | [Official Plugins](../approaches/techniques/official-plugins.md) | Ready to implement | MCP's protocol surface is undifferentiated work; a guided workflow encodes current conventions so effort goes into tool semantics |
 | 4 | [MCP Context](../approaches/techniques/mcp-context.md) | Haven't used MCP as a consumer yet | Interface intuition comes from the consumer side — a week consuming MCP beats a month producing it blind |
 | 5 | [Headless Mode](../approaches/techniques/headless-mode.md) | Server built, needs regression testing | Whether a model can use your tools correctly is the real acceptance criterion — headless runs make it executable |
+| 6 | [Code Mode](../approaches/techniques/code-mode.md) | Many related tool calls — across your own servers or several at once — need chaining, filtering, or parallelizing | Lets Claude script calls to multiple MCP servers in one step instead of round-tripping through the conversation for each one |
